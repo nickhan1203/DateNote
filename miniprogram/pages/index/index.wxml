@@ -1,0 +1,167 @@
+<!-- pages/index/index.wxml -->
+<view class="index-page">
+  <!-- 顶部银行招牌 -->
+  <view class="bank-header">
+    <view class="bank-logo-section">
+      <view class="bank-logo">
+        <text class="logo-icon">🏷</text>
+      </view>
+      <view class="bank-info">
+        <text class="bank-name">约定情书</text>
+        <text class="bank-subtitle">专属你的浪漫储蓄</text>
+      </view>
+    </view>
+    <view class="user-greeting">
+      <text class="greeting-text">
+        下午好，{{displayName}}
+      </text>
+      <text class="greeting-sub">今天也是充满爱意的一天</text>
+    </view>
+  </view>
+
+  <!-- 账户概览卡片 -->
+  <view class="account-overview card">
+    <view class="section-header">
+      <text class="section-title">账户概览</text>
+      <view class="balance-info">
+        <text class="balance-icon">💳</text>
+        <text class="balance-text">永恒额度</text>
+      </view>
+    </view>
+
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-content">
+          <text class="stat-number">{{stats.pending || 0}}</text>
+          <text class="stat-label">待使用</text>
+        </view>
+        <view class="stat-decoration">
+          <view class="stat-dot dot-pending"></view>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="stat-item">
+        <view class="stat-content">
+          <text class="stat-number">{{stats.confirmed || 0}}</text>
+          <text class="stat-label">已安排</text>
+        </view>
+        <view class="stat-decoration">
+          <view class="stat-dot dot-confirmed"></view>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="stat-item">
+        <view class="stat-content">
+          <text class="stat-number {{stats.expiring > 0 ? 'warning' : ''}}">{{stats.expiring || 0}}</text>
+          <text class="stat-label">即将到期</text>
+        </view>
+        <view class="stat-decoration">
+          <view class="stat-dot dot-expiring"></view>
+          <view class="expiring-badge" wx:if="{{stats.expiring > 0}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats-tip">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">待使用的支票需要及时申请兑现哦~</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-btn" bindtap="goToCheckbook">
+      <view class="action-icon">📋</view>
+      <text class="action-text">查看支票簿</text>
+      <text class="action-subtext">共 {{totalChecks || 0}} 张支票</text>
+    </view>
+
+    <view class="action-btn" bindtap="checkNewChecks" wx:if="{{hasNewChecks}}">
+      <view class="action-icon">🎁</view>
+      <text class="action-text">新支票到账</text>
+      <text class="action-subtext">{{newChecksCount}} 张待领取</text>
+      <view class="new-badge"></view>
+    </view>
+
+    <view class="action-btn" bindtap="goToApply" wx:if="{{stats.pending > 0}}">
+      <view class="action-icon">📝</view>
+      <text class="action-text">立即申请</text>
+      <text class="action-subtext">兑现你的承诺</text>
+    </view>
+  </view>
+
+  <!-- 推荐支票轮播 -->
+  <view class="featured-section">
+    <view class="section-header">
+      <text class="section-title">今日推荐</text>
+      <text class="section-subtitle">行长的特别心意</text>
+    </view>
+
+    <swiper class="checks-swiper" indicator-dots="{{true}}" indicator-color="rgba(212, 185, 160, 0.3)" indicator-active-color="#D4B9A0" autoplay="{{true}}" interval="4000" circular="{{true}}">
+      <swiper-item wx:for="{{featuredChecks}}" wx:key="index">
+        <view class="swiper-item" bindtap="viewCheckDetail" data-id="{{item.id}}">
+          <view class="check-card">
+            <view class="check-header">
+              <text class="check-title">{{item.title}}</text>
+              <view class="check-category">
+                <text>{{item.category}}</text>
+              </view>
+            </view>
+
+            <view class="check-content">
+              <text class="check-description">{{item.description}}</text>
+            </view>
+
+            <view class="check-footer">
+              <view class="check-meta">
+                <text class="meta-item">有效期 {{item.remainingDays}} 天</text>
+                <text class="meta-item">热度 {{item.popularity}}%</text>
+              </view>
+              <view class="check-action">
+                <text>立即查看 →</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <!-- 轮播指示器下方装饰 -->
+    <view class="swiper-decoration">
+      <view class="decoration-dot" wx:for="{{featuredChecks}}" wx:key="index"></view>
+    </view>
+  </view>
+
+  <!-- 月度提醒 -->
+  <view class="monthly-reminder card" wx:if="{{showMonthlyReminder}}">
+    <view class="reminder-header">
+      <text class="reminder-icon">📅</text>
+      <text class="reminder-title">月度支票已更新</text>
+    </view>
+    <text class="reminder-content">本月新支票已存入你的账户，记得查看哦~</text>
+    <button class="reminder-btn" bindtap="checkMonthlyChecks">查看新支票</button>
+  </view>
+
+  <!-- 新手引导 -->
+  <view class="newbie-guide card" wx:if="{{isNewUser}}">
+    <view class="guide-header">
+      <text class="guide-icon">🎁</text>
+      <text class="guide-title">新手礼包已送达</text>
+    </view>
+    <text class="guide-content">恭喜获得 5 张专属支票，开启你的心动之旅</text>
+    <view class="guide-progress">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{newbieProgress}}"></view>
+      </view>
+      <text class="progress-text">{{usedNewbieChecks}}/5 已使用</text>
+    </view>
+    <button class="guide-btn" bindtap="viewNewbieChecks">查看礼包</button>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area"></view>
+</view>

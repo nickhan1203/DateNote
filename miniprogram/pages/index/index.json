@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "大厅",
+  "usingComponents": {
+    "check-card": "/components/check-card/index",
+    "status-badge":"/components/status-badge/index"
+  }
+}

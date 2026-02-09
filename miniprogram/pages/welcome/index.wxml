@@ -1,0 +1,72 @@
+<!-- pages/login/login.wxml -->
+<view class="login-page">
+  <!-- 背景装饰 -->
+  <view class="bg-pattern"></view>
+  
+  <!-- 主要内容 -->
+  <view class="login-content">
+    <!-- Logo区域 -->
+    <view class="logo-section">
+      <view class="logo-circle">
+        <text class="logo-icon"></text>
+      </view>
+      <text class="app-name">券</text>
+      <text class="app-slogan">存储爱意，兑现承诺</text>
+    </view>
+    
+    <!-- 功能展示 -->
+    <view class="features-section">
+      <view class="feature-item">
+        <text class="feature-icon">🎁</text>
+        <text class="feature-text">新手送5张支票</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">📅</text>
+        <text class="feature-text">每月自动更新</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">💌</text>
+        <text class="feature-text">专属情侣空间</text>
+      </view>
+    </view>
+    
+    <!-- 登录按钮 -->
+    <view class="login-section">
+      <button 
+        class="login-btn"
+        open-type="getUserInfo"
+        bindgetuserinfo="onGetUserInfo"
+        hover-class="btn-hover"
+        disabled="{{isLoading}}"
+      >
+        <view class="btn-content">
+
+          <text class="btn-text">微信一键登录</text>
+          <view class="loading" wx:if="{{isLoading}}">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </button>
+      
+      <text class="login-tip">
+        登录后可使用完整功能，我们承诺保护您的隐私
+      </text>
+      
+      <!-- 协议说明 -->
+      <view class="agreement">
+        <checkbox checked="{{agreed}}" bindtap="onAgreeChange" />
+        <text class="agreement-text">
+          已阅读并同意
+          <text class="agreement-link" bindtap="showAgreement">《用户协议》</text>
+        </text>
+      </view>
+    </view>
+    
+    <!-- 底部信息 -->
+    <view class="footer">
+      <text>© 2024 心动支票 · 专为情侣设计</text>
+    </view>
+  </view>
+</view>

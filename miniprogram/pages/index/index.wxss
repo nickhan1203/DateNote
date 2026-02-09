@@ -1,0 +1,533 @@
+/* pages/index/index.wxss */
+.index-page {
+  min-height: 100vh;
+  background: #F5EEE6;
+  padding: 0 0 140rpx;
+}
+
+/* 银行招牌 */
+.bank-header {
+  background: linear-gradient(135deg, #E6D2C0 0%, #D4B9A0 100%);
+  padding: 60rpx 32rpx 40rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(212, 185, 160, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.bank-logo-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.bank-logo {
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.logo-icon {
+  font-size: 56rpx;
+}
+
+.bank-info {
+  flex: 1;
+}
+
+.bank-name {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 600;
+  color: #555555;
+  margin-bottom: 6rpx;
+}
+
+.bank-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(85, 85, 85, 0.8);
+}
+
+/* 用户问候 */
+.user-greeting {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  backdrop-filter: blur(10px);
+}
+
+.greeting-text {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #555555;
+  margin-bottom: 8rpx;
+}
+
+.greeting-sub {
+  display: block;
+  font-size: 26rpx;
+  color: #888888;
+}
+
+/* 卡片通用样式 */
+.card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(212, 185, 160, 0.15);
+  border: 2rpx solid rgba(212, 185, 160, 0.1);
+}
+
+/* 账户概览 */
+.account-overview {
+  margin-top: -20rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #555555;
+}
+
+.balance-info {
+  display: flex;
+  align-items: center;
+  background: rgba(245, 238, 230, 0.8);
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.balance-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.balance-text {
+  font-size: 24rpx;
+  color: #888888;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #555555;
+  margin-bottom: 4rpx;
+  font-family: 'Courier New', monospace;
+}
+
+.stat-number.warning {
+  color: #FF9800;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #888888;
+}
+
+.stat-decoration {
+  position: relative;
+  margin-left: 20rpx;
+}
+
+.stat-dot {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  opacity: 0.2;
+}
+
+.dot-pending {
+  background: #2196F3; /* 待使用 - 蓝色 */
+}
+
+.dot-confirmed {
+  background: #8BC34A; /* 已安排 - 绿色 */
+}
+
+.dot-expiring {
+  background: #FF9800; /* 即将到期 - 橙色 */
+}
+
+.expiring-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #FF9800;
+  border-radius: 50%;
+  border: 2rpx solid #FFFFFF;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(212, 185, 160, 0.3);
+  margin: 0 20rpx;
+}
+
+/* 统计提示 */
+.stats-tip {
+  display: flex;
+  align-items: center;
+  background: rgba(245, 238, 230, 0.8);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  border-left: 4rpx solid #D4B9A0;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: #666666;
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* 快捷操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 32rpx 32rpx;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4rpx 20rpx rgba(212, 185, 160, 0.15);
+  border: 2rpx solid rgba(212, 185, 160, 0.1);
+  transition: all 0.3s;
+}
+
+.action-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 10rpx rgba(212, 185, 160, 0.1);
+}
+
+.action-icon {
+  font-size: 56rpx;
+  margin-bottom: 16rpx;
+}
+
+.action-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #555555;
+  margin-bottom: 8rpx;
+}
+
+.action-subtext {
+  font-size: 24rpx;
+  color: #888888;
+}
+
+.new-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #FF5722;
+  border-radius: 50%;
+  border: 2rpx solid #FFFFFF;
+}
+
+/* 推荐支票区域 */
+.featured-section {
+  margin: 0 32rpx 32rpx;
+}
+
+.featured-section .section-header {
+  margin-bottom: 24rpx;
+}
+
+.section-subtitle {
+  font-size: 26rpx;
+  color: #888888;
+  margin-left: 16rpx;
+}
+
+.checks-swiper {
+  height: 420rpx;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.swiper-item {
+  padding: 8rpx;
+}
+
+.check-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 238, 230, 0.9) 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 2rpx solid rgba(212, 185, 160, 0.3);
+  box-shadow: 0 8rpx 32rpx rgba(212, 185, 160, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.check-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid rgba(212, 185, 160, 0.2);
+}
+
+.check-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #555555;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.check-category {
+  background: rgba(212, 185, 160, 0.2);
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  color: #555555;
+  white-space: nowrap;
+}
+
+.check-content {
+  flex: 1;
+  margin-bottom: 24rpx;
+}
+
+.check-description {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.check-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(212, 185, 160, 0.2);
+}
+
+.check-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: #888888;
+}
+
+.check-action {
+  color: #D4B9A0;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+/* 轮播装饰 */
+.swiper-decoration {
+  display: flex;
+  justify-content: center;
+  margin-top: 24rpx;
+}
+
+.decoration-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: rgba(212, 185, 160, 0.3);
+  margin: 0 8rpx;
+}
+
+/* 月度提醒 */
+.monthly-reminder {
+  margin: 32rpx;
+  background: linear-gradient(135deg, rgba(230, 210, 192, 0.9) 0%, rgba(212, 185, 160, 0.9) 100%);
+  border: 2rpx solid rgba(212, 185, 160, 0.3);
+}
+
+.reminder-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.reminder-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.reminder-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #555555;
+}
+
+.reminder-content {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 24rpx;
+  line-height: 1.4;
+}
+
+.reminder-btn {
+  background: #FFFFFF;
+  color: #555555;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 16rpx 0;
+  border: none;
+  width: 200rpx;
+}
+
+.reminder-btn:active {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* 新手引导 */
+.newbie-guide {
+  margin: 32rpx;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 238, 230, 0.95) 100%);
+}
+
+.guide-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.guide-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.guide-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #555555;
+}
+
+.guide-content {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 24rpx;
+  line-height: 1.4;
+}
+
+.guide-progress {
+  margin-bottom: 24rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: rgba(212, 185, 160, 0.2);
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #E6D2C0 0%, #D4B9A0 100%);
+  border-radius: 6rpx;
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #888888;
+  text-align: center;
+  display: block;
+}
+
+.guide-btn {
+  background: #E6D2C0;
+  color: #555555;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 16rpx 0;
+  border: none;
+  width: 200rpx;
+}
+
+.guide-btn:active {
+  background: #D4B9A0;
+}
+
+/* 安全区域 */
+.safe-area {
+  height: 40rpx;
+}

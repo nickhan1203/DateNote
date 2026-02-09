@@ -1,0 +1,16 @@
+{
+  "name": "feature-check",
+  "version": "1.0.0",
+  "description": "是一款用作情侣之间的互 app 动软件，可提高情侣间的互动性",
+  "main": ".eslintrc.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vant/weapp": "^1.11.6",
+    "dayjs": "^1.11.0"
+  }
+}
